@@ -15,7 +15,7 @@ import { Navbar } from "@components/Navbar/index.tsx";
 import { SkipLink } from "@components/SkipLink.tsx";
 import { SiteUtil } from "@/Utils/SiteUtil.ts";
 
-const GTM_SCRIPT_URL = "https://static.guilherr.me/js/gtm.js";
+const GTM_SCRIPT_URL = "https://static.guilherr.me/js/gbkel.js";
 
 export const metadata: Metadata = {
   title: { default: "Guilherme Mota", template: "%s · Guilherme Mota" },
