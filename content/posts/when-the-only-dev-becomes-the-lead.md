@@ -32,9 +32,9 @@ That teaches you a lot, fast, but it also teaches you that the work is done when
 
 ### Watching the Team Grow (and Shrink)
 
-After those two years, people started to join. Two developers came and later left, then another one, then one who became a great friend, then two who are still with me today. Each new person changed how much I could do alone, but not how I thought about the work.
+After those two years, people started to join. Two developers came and later left, then another one, then one who became a great friend, then two who are still at the company today. Each new person changed how much I could do alone, but not how I thought about the work.
 
-The hard part came when four people joined almost at once, with very different profiles, and the team reached its largest size: five developers. That is when I started doing one-on-ones and individual development plans, and also when I made most of my mistakes as a leader (mainly because I did not know how to have difficult conversations, which is a story for another post in this series).
+The hard part came when four people joined almost at once, with very different profiles, and the team reached its largest size: seven developers. That is when I started doing one-on-ones and individual development plans, and also when I made most of my mistakes as a leader (mainly because I did not know how to have difficult conversations, which is a story for another post in this series).
 
 One of the best surprises of that time came from outside the team. An analyst from our support team said that if he could not become a developer, he would look for that chance somewhere else, so he became one, and he surprised everyone. He is still a developer, but today in another area: we split engineering into solutions, which works directly with customers (much like a forward deployed engineer), and technology, which takes care of infrastructure, SRE, support and the technically complex work.
 
