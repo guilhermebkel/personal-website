@@ -36,7 +36,7 @@ After those two years, people started to join. Two developers came and later lef
 
 The hard part came when four people joined almost at once, with very different profiles, and the team reached its largest size: seven developers. That is when I started doing one-on-ones and individual development plans, and also when I made most of my mistakes as a leader (mainly because I did not know how to have difficult conversations, which is a story for another post in this series).
 
-One of the best surprises of that time came from outside the team. An analyst from our support team said that if he could not become a developer, he would look for that chance somewhere else, so he became one, and he surprised everyone. He is still a developer, but today in another area: we split engineering into solutions, which works directly with customers (much like a forward deployed engineer), and technology, which takes care of infrastructure, SRE, support and the technically complex work.
+One of the best surprises of that time came from outside the team. An analyst from our support team said that if he could not become a developer, he would look for that chance somewhere else, so he became one, and he surprised everyone. Around the same time, my friend from the team became our product lead, so we stayed at seven developers. The former analyst is still a developer, but today in another area: we split engineering into solutions, which works directly with customers (much like a forward deployed engineer), and technology, which takes care of infrastructure, SRE, support and the technically complex work.
 
 I lead technology, and after a layoff, that means two developers today.
 
@@ -60,7 +60,7 @@ The problem was on the other side of the gap. The team was not growing technical
 
 ### The Call That Named It
 
-About two years ago, when we were five developers, I had a call with our CEO and our product manager about the week's work. We reached a task the CEO had sent to me, which I had already picked up, and he pointed out that it came to me, but I did not have to be the one doing it.
+About two years ago, I had a call with our CEO and our product manager about the week's work. We reached a task the CEO had sent to me, which I had already picked up, and he pointed out that it came to me, but I did not have to be the one doing it.
 
 His feedback was simple: I had to start delegating more. I agreed with him.
 
