@@ -60,7 +60,7 @@ The problem was on the other side of the gap. The team was not growing technical
 
 ### The Call That Named It
 
-About two years ago, I had a call with our CEO and our product manager about the week's work. We reached a task the CEO had sent to me, which I had already picked up, and he pointed out that it came to me, but I did not have to be the one doing it.
+About two years ago, when we were already seven developers, I had a call with our CEO and our product manager about the week's work. We reached a task the CEO had sent to me, which I had already picked up, and he pointed out that it came to me, but I did not have to be the one doing it.
 
 His feedback was simple: I had to start delegating more. I agreed with him.
 
