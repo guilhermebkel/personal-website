@@ -28,7 +28,7 @@ export const PostBrowserList = () => {
     );
   }
   return (
-    <ul className="m-0 mt-12 flex list-none flex-col border-t-2 border-sunken p-0">
+    <ul className="m-0 mt-12 flex list-none flex-col p-0">
       {visible.map((post, index) => (
         <Reveal key={post.slug} as="li" delay={MotionUtil.getStaggerDelay(index)}>
           <PostRow
