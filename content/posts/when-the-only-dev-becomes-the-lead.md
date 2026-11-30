@@ -160,7 +160,7 @@ Here is one topic from the tech lead plan, "being the technical foundation for e
 | 4. Strategic  | Areas come early, for example sales asks before promising something to a customer                                                | Start noticing what is forming before it becomes a request                                               |
 | 5. Reference  | You step in before anyone calls you, and the path to tech no longer depends on you: other people on the team answer just as well | -                                                                                                        |
 
-Roughly, levels 1 and 2 are junior, 3 is mid-level and 4 is senior. Level 5 is the tech lead or the specialist in that subject.
+Roughly, levels 1 and 2 are junior, 3 is mid-level and 4 is senior. Level 5 is the person who becomes the guardian of that subject; usually the tech lead or a specialist reaches it in a few specific ones.
 
 Notice that the last level is the point of this whole post. The top of the plan is not doing everything yourself, but making sure the team does it without you.
 
