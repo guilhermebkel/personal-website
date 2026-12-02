@@ -1,5 +1,5 @@
 const LINK_BOX_CLASS = [
-  // Why: on a phone the box grows 12 px above and below, with a negative margin of the same size, so the target is 44 px tall and the text does not move.
+  // Why: on a phone the box grows 12 px above and below, with a negative margin of the same size, so the target is at least 44 px tall and the text does not move.
   "relative isolate inline-flex items-center gap-1 overflow-hidden text-body text-text no-underline max-md:-my-3 max-md:py-3",
 ].join(" ");
 

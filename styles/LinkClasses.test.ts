@@ -8,7 +8,7 @@ describe("LINK_CLASS", () => {
     expect(LINK_CLASS).toContain("aria-[current=page]:before:scale-x-100");
   });
 
-  it("makes the target 44 px tall on a phone without moving the text", () => {
+  it("gives the phone target at least 44 px without moving the text", () => {
     expect(LINK_CLASS).toContain("max-md:-my-3");
     expect(LINK_CLASS).toContain("max-md:py-3");
   });
