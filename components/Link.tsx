@@ -33,9 +33,10 @@ export const Link = ({
   // Why: a link in running text keeps its underline from the prose and drops the hover band, so the reader sees a plain link.
   const classes = ClassNameUtil.merge(plain ? LINK_PLAIN_CLASS : LINK_CLASS, className);
   // Why: a link that opens a new tab is a plain anchor, because Next's link always stays in this tab.
+  // Why: in a static export Next prefetches a visible link with a HEAD request that the page never reads; Chromium reports it as an aborted request now and then, which failed the e2e matrix on a heavy post. The pages are small static files, so they load on click instead.
   if (href.startsWith("/") && target === undefined) {
     return (
-      <NextLink href={href} className={classes} {...props}>
+      <NextLink href={href} prefetch={false} className={classes} {...props}>
         {children}
       </NextLink>
     );
