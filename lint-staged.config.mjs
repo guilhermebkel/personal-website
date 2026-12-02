@@ -39,18 +39,28 @@ export const buildQualityCommand = () => {
   return "pnpm quality";
 };
 
-export const buildE2eCommands = (files, cwd = process.cwd()) => {
+const findE2eSpecFiles = (files, cwd) => {
   const specs = findAffectedSpecs(getRelativePath(cwd, files), listAllSpecs(cwd));
-  if (specs.length === 0) {
+  return specs.map((spec) => `e2e/${spec}.spec.ts`);
+};
+
+export const buildStaticExportCommand = (files, cwd = process.cwd()) => {
+  // Why: only the e2e run reads `out/`, so the static export runs only when a spec is affected.
+  return findE2eSpecFiles(files, cwd).length === 0 ? [] : "pnpm build";
+};
+
+export const buildE2eTestCommand = (files, cwd = process.cwd()) => {
+  const specFiles = findE2eSpecFiles(files, cwd);
+  if (specFiles.length === 0) {
     return [];
   }
-  const specFiles = specs.map((spec) => `e2e/${spec}.spec.ts`);
   // Why: Playwright starts a server on a fixed port, so every changed file goes into one process, and the server serves the build in `out/`.
-  return ["pnpm build", `pnpm test:e2e -- ${specFiles.join(" ")}`];
+  return `pnpm test:e2e -- ${specFiles.join(" ")}`;
 };
 
 export default {
   [SOURCE_FILES]: [buildLintCommand, buildRelatedTestsCommand, buildQualityCommand],
   [TYPESCRIPT_FILES]: buildTypecheckCommand,
-  [ANY_FILE]: [buildFormatCommand, buildE2eCommands],
+  // Why: lint-staged runs an array returned by a function as parallel inner tasks, so the build and the e2e run are separate steps of this sequential list.
+  [ANY_FILE]: [buildFormatCommand, buildStaticExportCommand, buildE2eTestCommand],
 };
