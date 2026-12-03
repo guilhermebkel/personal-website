@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures.ts";
 import { CRITICAL_FLOW, NEEDS_BROWSER } from "./tags.ts";
 
 const HYDRATION_TIMEOUT_MS = 15_000;

@@ -1,7 +1,6 @@
 import { createContext, useContext } from "react";
-import type { Post } from "@/Protocols/PostProtocol.ts";
+import type { Post, PostOrder } from "@/Protocols/PostProtocol.ts";
 
-export type PostOrder = "recent" | "oldest";
 export type PostView = "grid" | "list";
 
 export type PostBrowserState = {

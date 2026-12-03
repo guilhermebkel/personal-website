@@ -110,6 +110,10 @@ ruleTester.run("comment-marker", localRules.rules["comment-marker"], {
       name: "tool directives",
       code: "// eslint-disable-next-line no-console\nconsole.log(1);\n/* global window */",
     },
+    {
+      name: "the environment of a test file",
+      code: "// @vitest-environment jsdom\nconst environment = 1;",
+    },
   ],
   invalid: [
     {
@@ -1220,6 +1224,137 @@ ruleTester.run("layer-imports", localRules.rules["layer-imports"], {
       filename: LAYER_UTIL_FILE,
       code: 'import { PostService } from "../Services/PostService.ts";',
       errors: LAYER_FORBIDDEN_ERRORS,
+    },
+  ],
+});
+
+ruleTester.run("no-network-idle", localRules.rules["no-network-idle"], {
+  valid: [
+    { name: "waiting for the element the test reads", code: 'await expect(page.getByRole("main")).toBeVisible();' },
+    { name: "the load event", code: 'await page.waitForLoadState("load");' },
+  ],
+  invalid: [
+    {
+      name: "waiting for network idle",
+      code: 'await page.waitForLoadState("networkidle");',
+      errors: [{ messageId: "networkIdle" }],
+    },
+    {
+      name: "a network idle name passed as a value",
+      code: 'const state = "networkidle";',
+      errors: [{ messageId: "networkIdle" }],
+    },
+  ],
+});
+
+ruleTester.run("no-focused-or-skipped-tests", localRules.rules["no-focused-or-skipped-tests"], {
+  valid: [
+    { name: "a plain test", code: 'test("runs", async () => {});' },
+    { name: "a plain describe", code: 'test.describe("group", () => {});' },
+    { name: "a plain unit test", code: 'it("runs", () => {});' },
+    { name: "an expect that names only", code: "expect(page.skip).toBe(undefined);" },
+  ],
+  invalid: [
+    { name: "test.only", code: 'test.only("x", async () => {});', errors: [{ messageId: "focusedOrSkipped" }] },
+    { name: "test.skip", code: 'test.skip("x", async () => {});', errors: [{ messageId: "focusedOrSkipped" }] },
+    { name: "test.fixme", code: 'test.fixme("x", async () => {});', errors: [{ messageId: "focusedOrSkipped" }] },
+    {
+      name: "test.skipIf",
+      code: 'test.skipIf(true)("x", async () => {});',
+      errors: [{ messageId: "focusedOrSkipped" }],
+    },
+    { name: "it.only", code: 'it.only("x", () => {});', errors: [{ messageId: "focusedOrSkipped" }] },
+    { name: "describe.skip", code: 'describe.skip("x", () => {});', errors: [{ messageId: "focusedOrSkipped" }] },
+    {
+      name: "a skipped describe of a test group",
+      code: 'test.describe.only("group", () => {});',
+      errors: [{ messageId: "focusedOrSkipped" }],
+    },
+    { name: "xit", code: 'xit("x", () => {});', errors: [{ messageId: "focusedOrSkipped" }] },
+    { name: "fdescribe", code: 'fdescribe("x", () => {});', errors: [{ messageId: "focusedOrSkipped" }] },
+  ],
+});
+
+ruleTester.run("no-force-option", localRules.rules["no-force-option"], {
+  valid: [
+    { name: "a click that waits", code: 'await page.getByRole("button").click({ timeout: 1000 });' },
+    { name: "a force named in a string", code: 'const label = "force";' },
+    {
+      name: "a force on a call that is not a Playwright action",
+      code: "rmSync(dir, { recursive: true, force: true });",
+    },
+  ],
+  invalid: [
+    {
+      name: "a click forced through an element",
+      code: 'await page.click("button", { force: true });',
+      errors: [{ messageId: "force" }],
+    },
+  ],
+});
+
+ruleTester.run("no-nondeterminism-in-tests", localRules.rules["no-nondeterminism-in-tests"], {
+  valid: [
+    { name: "a fixed date", code: 'const stamp = new Date("2026-11-18T00:00:00Z");' },
+    { name: "a value passed in", code: "const total = roll(3);" },
+    {
+      name: "a clock read the harness cannot do without, with its Why above the line",
+      code: "// Why: the harness measures the real time a frame takes.\nconst started = performance.now();",
+    },
+  ],
+  invalid: [
+    { name: "Date.now()", code: "const now = Date.now();", errors: [{ messageId: "nondeterministic" }] },
+    {
+      name: "new Date() with no argument",
+      code: "const today = new Date();",
+      errors: [{ messageId: "nondeterministic" }],
+    },
+    { name: "Math.random()", code: "const roll = Math.random();", errors: [{ messageId: "nondeterministic" }] },
+    {
+      name: "a clock read inside an arrow function",
+      code: "const read = () => performance.now();",
+      errors: [{ messageId: "nondeterministic" }],
+    },
+    {
+      name: "a clock read with a comment that is not a Why",
+      code: "// Measure it.\nconst started = performance.now();",
+      errors: [{ messageId: "nondeterministic" }],
+    },
+  ],
+});
+
+ruleTester.run("no-empty-catch-in-tests", localRules.rules["no-empty-catch-in-tests"], {
+  valid: [
+    { name: "a catch that rethrows", code: "try { run(); } catch (error) { throw error; }" },
+    { name: "a catch that asserts", code: "try { run(); } catch (error) { expect(error).toBeInstanceOf(Error); }" },
+  ],
+  invalid: [
+    { name: "an empty catch", code: "try { run(); } catch {}", errors: [{ messageId: "empty" }] },
+    {
+      name: "a catch with only a comment",
+      code: "try { run(); } catch (error) {\n  // ignored\n}",
+      errors: [{ messageId: "empty" }],
+    },
+  ],
+});
+
+tsRuleTester.run("e2e-fixture-import", localRules.rules["e2e-fixture-import"], {
+  valid: [
+    { name: "test and expect from the fixture", code: 'import { expect, test } from "./fixtures.ts";' },
+    { name: "a type from Playwright", code: 'import type { Page } from "@playwright/test";' },
+    { name: "a type inline from Playwright", code: 'import { type Page } from "@playwright/test";' },
+    { name: "another package", code: 'import AxeBuilder from "@axe-core/playwright";' },
+  ],
+  invalid: [
+    {
+      name: "test imported from Playwright",
+      code: 'import { test } from "@playwright/test";',
+      errors: [{ messageId: "direct" }],
+    },
+    {
+      name: "test and expect imported from Playwright",
+      code: 'import { expect, test } from "@playwright/test";',
+      errors: [{ messageId: "direct" }, { messageId: "direct" }],
     },
   ],
 });

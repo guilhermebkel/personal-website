@@ -59,7 +59,7 @@ Every color and size is a token in `design/system/tokens.json`; the Tailwind the
 
 **Checked like a product**
 
-Accessibility, sideways scroll and console errors are tested on every route at three screen sizes. Link, SEO and size budget checks run on the build.
+Sideways scroll is tested on every route at three screen sizes, and axe and console errors on every route on a desktop. The structure of the built HTML (one `h1`, named sections, the skip link first) is checked on the build, with the links, the SEO and the size budget. The browser tests run with no network outside loopback, and `pnpm check:pyramid` caps the share of browser tests.
 
 </td>
 </tr>

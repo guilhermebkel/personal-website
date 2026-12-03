@@ -366,7 +366,7 @@
       }
     },
     {
-      "files": ["src/**/*.test.ts", "scripts/**/*.test.mjs", "*.test.mjs"],
+      "files": ["src/**/*.test.ts", "components/**/*.test.tsx", "scripts/**/*.test.mjs", "*.test.mjs"],
       "rules": {
         "vitest/expect-expect": "error",
         "vitest/no-commented-out-tests": "error",
@@ -665,6 +665,22 @@
       "files": ["playwright.config.ts", "e2e/**/*.ts"],
       "rules": {
         "local/no-test-retries": "error"
+      }
+    },
+    {
+      "files": ["e2e/**/*.ts", "**/*.test.{ts,tsx,mjs}"],
+      "rules": {
+        "local/no-network-idle": "error",
+        "local/no-focused-or-skipped-tests": "error",
+        "local/no-force-option": "error",
+        "local/no-nondeterminism-in-tests": "error",
+        "local/no-empty-catch-in-tests": "error"
+      }
+    },
+    {
+      "files": ["e2e/*.spec.ts"],
+      "rules": {
+        "local/e2e-fixture-import": "error"
       }
     }
   ],

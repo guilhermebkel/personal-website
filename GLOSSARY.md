@@ -29,5 +29,9 @@ A post written by the AI pipeline and opened as a pull request. It becomes a pos
 **Content**:
 Posts and projects together. It is data, checked by schemas at build.
 
+**E2e share**:
+The part of the executed test cases that run in a browser: e2e cases over unit and e2e cases, measured by `pnpm check:pyramid`. Its goal is 5%, and `scripts/pyramid.json` holds the limit, which only goes down (ADR 0011).
+_Avoid_: browser test ratio, e2e coverage
+
 **Design system**:
 The tokens and components approved for the site, kept in the guilherr.me Design System artifact and mirrored in code by `design/system/` (`tokens.json` is the source of the Tailwind theme).

@@ -9,3 +9,5 @@ export type Post = {
   readingMinutes: number;
   body: string;
 };
+
+export type PostOrder = "recent" | "oldest";

@@ -16,6 +16,8 @@ export default defineConfig({
   resolve: { alias },
   test: {
     exclude: EXCLUDE,
+    // Why: TZ and the loopback-only fetch hold for every unit test; the default environment stays node, and a test that needs a DOM names jsdom in its own file.
+    setupFiles: ["./vitest.setup.mjs"],
     unstubGlobals: true,
     unstubEnvs: true,
   },

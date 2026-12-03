@@ -22,6 +22,7 @@ describe("buildCheckPlan()", () => {
     "eslint.config.mjs",
     ".oxlintrc.json",
     "vitest.config.mjs",
+    "vitest.setup.mjs",
     "playwright.config.ts",
     "lint-staged.config.mjs",
     "scripts/affected-specs.mjs",
