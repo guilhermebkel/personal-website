@@ -1,0 +1,9 @@
+{
+  "name": "scenec",
+  "description": "A scene compiler for AI agents. It turns a short YAML scene into an SVG and reports, in text, what it drew and what is wrong, so an agent that cannot see images can draw and fix an illustration with no image model.",
+  "url": "https://scenec.guilherr.me",
+  "kind": "library",
+  "cover": "/projects/scenec.png",
+  "order": 8,
+  "updatedAt": "2026-12-05T00:00:00.000Z"
+}
