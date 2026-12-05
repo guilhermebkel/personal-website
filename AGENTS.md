@@ -37,26 +37,28 @@ Static personal site of Guilherme Mota: a home in five sections (intro, projects
 
 ## How to act on a task
 
-| When                                          | Read                                                                               | Run                            |
-| --------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------ |
-| Starting a session                            | `README.md` (Development)                                                          | `nvm use`, `pnpm ensure-deps`  |
-| Given a GitHub issue number                   | `docs/agents/issue-tracker.md` ("Working an issue")                                | `gh issue view <n> --comments` |
-| Triage labels on an issue                     | `docs/agents/triage-labels.md`                                                     | —                              |
-| Domain terms or an ADR                        | `docs/agents/domain.md`, `GLOSSARY.md`, `docs/adr/`                                | —                              |
-| Writing or changing code                      | `docs/code-standards.md`                                                           | —                              |
-| Writing or changing tests                     | `docs/test-standards.md`                                                           | —                              |
-| Screen layout or UI behavior                  | `docs/ui-ux-standards.md`                                                          | —                              |
-| Tokens, colors or motion                      | `design/system/DESIGN.md`                                                          | `pnpm design:tokens`           |
-| Text a visitor reads                          | `docs/copy-standards.md`                                                           | —                              |
-| Adding a shadcn control                       | `docs/adding-shadcn-components.md`                                                 | —                              |
-| Change visible on screen                      | `docs/visual-check.md`                                                             | `pnpm build`, `pnpm test:e2e`  |
-| Writing a post or changing the content format | `docs/content.md`                                                                  | `pnpm test`                    |
-| Writing or moving docs under `docs/`          | `docs/docs-standards.md`                                                           | —                              |
-| Before committing                             | `docs/code-standards.md` ("Before committing"), `.github/PULL_REQUEST_TEMPLATE.md` | `pnpm check:changed`           |
-| Full verification (CI gate)                   | `.github/PULL_REQUEST_TEMPLATE.md`                                                 | `pnpm check`                   |
-| SEO, metadata or a site file                  | `docs/seo-standards.md`                                                            | `pnpm build`, `pnpm check:seo` |
-| Changing the harness                          | `docs/harness-standards.md`                                                        | `pnpm check:changed`           |
-| A decision with a cost                        | `docs/adr/`                                                                        | —                              |
+| When                                              | Read                                                                               | Run                                  |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------ |
+| Starting a session                                | `README.md` (Development)                                                          | `nvm use`, `pnpm ensure-deps`        |
+| Given a GitHub issue number                       | `docs/agents/issue-tracker.md` ("Working an issue")                                | `gh issue view <n> --comments`       |
+| Triage labels on an issue                         | `docs/agents/triage-labels.md`                                                     | —                                    |
+| Domain terms or an ADR                            | `docs/agents/domain.md`, `GLOSSARY.md`, `docs/adr/`                                | —                                    |
+| Writing or changing code                          | `docs/code-standards.md`                                                           | —                                    |
+| Writing or changing tests                         | `docs/test-standards.md`                                                           | —                                    |
+| Screen layout or UI behavior                      | `docs/ui-ux-standards.md`                                                          | —                                    |
+| Tokens, colors or motion                          | `design/system/DESIGN.md`                                                          | `pnpm design:tokens`                 |
+| Text a visitor reads                              | `docs/copy-standards.md`                                                           | —                                    |
+| Adding a shadcn control                           | `docs/adding-shadcn-components.md`                                                 | —                                    |
+| Change visible on screen                          | `docs/visual-check.md`                                                             | `pnpm build`, `pnpm test:e2e`        |
+| Writing a post or changing the content format     | `docs/content.md`                                                                  | `pnpm test`                          |
+| Writing or moving docs under `docs/`              | `docs/docs-standards.md`                                                           | —                                    |
+| Before committing                                 | `docs/code-standards.md` ("Before committing"), `.github/PULL_REQUEST_TEMPLATE.md` | `pnpm check:changed`                 |
+| Full verification (CI gate)                       | `.github/PULL_REQUEST_TEMPLATE.md`                                                 | `pnpm check`                         |
+| SEO, metadata or a site file                      | `docs/seo-standards.md`                                                            | `pnpm build`, `pnpm check:seo`       |
+| Choosing the level of a test, or an e2e spec      | `docs/test-standards.md`, `docs/adr/0011-test-pyramid-with-a-ratchet.md`           | `pnpm check:pyramid`                 |
+| Structure of the built HTML (sections, skip link) | `docs/test-standards.md` ("Every page")                                            | `pnpm build`, `pnpm check:landmarks` |
+| Changing the harness                              | `docs/harness-standards.md`                                                        | `pnpm check:changed`                 |
+| A decision with a cost                            | `docs/adr/`                                                                        | —                                    |
 
 ## Rules
 
@@ -67,7 +69,9 @@ Static personal site of Guilherme Mota: a home in five sections (intro, projects
 - The app imports shadcn controls only through their intermediate in `components/`, never from `components/ui/` (ADR 0004).
 - The site is static: no server code at request time, no database, no login. Anything that needs one is a new ADR first.
 - Rules that cannot fail (a content schema, who may merge a post) live in code with a test, never only in a doc.
-- `process.env` is read only in `EnvUtil`; a new dependency needs a reason in the PR (`docs/code-standards.md`).
+- `process.env` is read only in `EnvUtil`; a new dependency, runtime or dev, needs a reason in the PR (`docs/code-standards.md`).
+- The e2e share is capped by `pnpm check:pyramid` (`scripts/pyramid.json`, ADR 0011): a test that a unit or a jsdom test can make is not an e2e one, and the cap only goes down.
+- The browser tests import `test` and `expect` from `e2e/fixtures.ts`, which blocks every network address outside loopback.
 - Before exploring an area, read `GLOSSARY.md` and the ADRs that touch it; when your output contradicts an ADR, say so.
 - Content is data checked at build: a post or project that fails its schema fails the build.
 - Posts written by the AI arrive as pull requests and are merged only by the owner.

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures.ts";
 import { NEEDS_BROWSER } from "./tags.ts";
 
 // Why: these run after the page settles by design: the quote carousel's autoplay bar fills and restarts until the reader stops it. Reduced motion stops them (the first test below).

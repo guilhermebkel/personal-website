@@ -3,7 +3,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import tseslint from "typescript-eslint";
 
 const COMMENT_MARKER = /^(Why|@legacy): \S/;
-const TOOL_DIRECTIVE = /^(eslint-disable|eslint-enable|@ts-expect-error|global )/;
+const TOOL_DIRECTIVE = /^(eslint-disable|eslint-enable|@ts-expect-error|@vitest-environment |global )/;
 const EQUALITY_OPERATORS = new Set(["===", "==", "!==", "!="]);
 const MIN_CASES_FOR_MAP = 2;
 const PASSTHROUGH_TYPES = new Set(["LogicalExpression", "UnaryExpression"]);
@@ -1652,6 +1652,170 @@ const layerImports = {
   },
 };
 
+const NETWORK_IDLE = "networkidle";
+
+const noNetworkIdle = {
+  meta: {
+    type: "problem",
+    messages: {
+      networkIdle:
+        'Do not wait for "networkidle": a page with a third-party script never reaches it. Wait for the element the test reads (expect(...).toBeVisible()).',
+    },
+  },
+  create(context) {
+    return {
+      [`Literal[value='${NETWORK_IDLE}']`](node) {
+        context.report({ node, messageId: "networkIdle" });
+      },
+    };
+  },
+};
+
+const TEST_ROOT_NAMES = new Set(["test", "it", "describe"]);
+const FOCUS_OR_SKIP_METHOD = /^(only|skip|fixme|skipIf)$/u;
+const FOCUS_OR_SKIP_FUNCTION = /^(x|f)(it|test|describe)$/u;
+
+const findRootName = (node) => {
+  let current = node;
+  // Why: a member chain (test.describe.only) ends in its first identifier; any other node (a call, for one) has no object and no root name.
+  while (current.object !== undefined) {
+    current = current.object;
+  }
+  return current.name;
+};
+
+const isFocusOrSkip = (callee) => {
+  if (callee.object === undefined) {
+    return FOCUS_OR_SKIP_FUNCTION.test(callee.name);
+  }
+  return FOCUS_OR_SKIP_METHOD.test(callee.property.name) && TEST_ROOT_NAMES.has(findRootName(callee.object));
+};
+
+const noFocusedOrSkippedTests = {
+  meta: {
+    type: "problem",
+    messages: {
+      focusedOrSkipped:
+        "Remove .only, .skip, .fixme or .skipIf: a focused or skipped test hides the rest of the suite. Fix the test or delete it.",
+    },
+  },
+  create(context) {
+    return {
+      "CallExpression"(node) {
+        if (isFocusOrSkip(node.callee)) {
+          context.report({ node, messageId: "focusedOrSkipped" });
+        }
+      },
+    };
+  },
+};
+
+const noForceOption = {
+  meta: {
+    type: "problem",
+    messages: {
+      force:
+        "Do not pass force: true: it clicks through an element that a visitor cannot reach. Wait until the element can take the action, then act without force.",
+    },
+  },
+  create(context) {
+    return {
+      // Why: only the actions of a Playwright locator or page take force; other APIs (rmSync, for one) use force for their own meaning.
+      "CallExpression[callee.property.name=/^(click|dblclick|check|uncheck|tap|hover|fill|dragTo|setChecked|selectOption|press|type)$/] Property[key.name='force'][value.type='Literal'][value.value=true]"(
+        node,
+      ) {
+        context.report({ node, messageId: "force" });
+      },
+    };
+  },
+};
+
+const WHY_MARKER = /^Why: \S/u;
+const STATEMENT_HOSTS = new Set(["BlockStatement", "Program", "SwitchCase"]);
+
+const findEnclosingStatement = (node) => {
+  let current = node;
+  while (current.parent !== undefined && !STATEMENT_HOSTS.has(current.parent.type)) {
+    current = current.parent;
+  }
+  return current;
+};
+
+const noNondeterminismInTests = {
+  meta: {
+    type: "problem",
+    messages: {
+      nondeterministic:
+        'Do not read the clock or a random number in a test: pass the value in, or fix it in the test. A rule that cannot be removed takes a "// Why:" comment above its line.',
+    },
+  },
+  create(context) {
+    const report = (node) => {
+      const statement = findEnclosingStatement(node);
+      const hasWhy = context.sourceCode
+        .getCommentsBefore(statement)
+        .some((comment) => WHY_MARKER.test(comment.value.trimStart()));
+      if (!hasWhy) {
+        context.report({ node, messageId: "nondeterministic" });
+      }
+    };
+    return {
+      "CallExpression[callee.object.name='Date'][callee.property.name='now'], CallExpression[callee.object.name='Math'][callee.property.name='random'], CallExpression[callee.object.name='performance'][callee.property.name='now']":
+        report,
+      "NewExpression[callee.name='Date'][arguments.length=0]": report,
+    };
+  },
+};
+
+const noEmptyCatchInTests = {
+  meta: {
+    type: "problem",
+    messages: {
+      empty:
+        "Do not swallow an error in a test: a catch with no statement hides the failure. Assert on the error or let it throw.",
+    },
+  },
+  create(context) {
+    return {
+      "CatchClause"(node) {
+        if (node.body.body.length === 0) {
+          context.report({ node, messageId: "empty" });
+        }
+      },
+    };
+  },
+};
+
+const PLAYWRIGHT_MODULE = "@playwright/test";
+const FIXTURE_EXPORTS = new Set(["test", "expect"]);
+
+const e2eFixtureImport = {
+  meta: {
+    type: "problem",
+    messages: {
+      direct:
+        'Import test and expect from "./fixtures.ts", not from "@playwright/test": the fixture blocks the network outside loopback for every test.',
+    },
+  },
+  create(context) {
+    return {
+      "ImportDeclaration"(node) {
+        if (node.source.value !== PLAYWRIGHT_MODULE) {
+          return;
+        }
+        for (const specifier of node.specifiers) {
+          if (specifier.importKind === "type") {
+            continue;
+          }
+          if (FIXTURE_EXPORTS.has(specifier.imported?.name)) {
+            context.report({ node: specifier, messageId: "direct" });
+          }
+        }
+      },
+    };
+  },
+};
+
 export const localRules = {
   rules: {
     "comment-marker": commentMarker,
@@ -1677,6 +1841,12 @@ export const localRules = {
     "verb-function-name": verbFunctionName,
     "arrow-function": arrowFunction,
     "layer-imports": layerImports,
+    "no-network-idle": noNetworkIdle,
+    "no-focused-or-skipped-tests": noFocusedOrSkippedTests,
+    "no-force-option": noForceOption,
+    "no-nondeterminism-in-tests": noNondeterminismInTests,
+    "no-empty-catch-in-tests": noEmptyCatchInTests,
+    "e2e-fixture-import": e2eFixtureImport,
   },
 };
 

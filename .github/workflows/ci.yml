@@ -62,6 +62,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test
+      # Why: the pyramid counts the cases of both runners; `playwright test --list` starts no server, so this job needs no build.
+      - run: pnpm check:pyramid
 
   build-e2e:
     runs-on: ubuntu-latest
@@ -95,6 +97,7 @@ jobs:
       - run: pnpm lint:html
       - run: pnpm check:links
       - run: pnpm check:seo
+      - run: pnpm check:landmarks
       - run: pnpm test:e2e
 
   # Why: Lighthouse runs against the same out/ the e2e job serves; it has its own job so a slow run does not hold the others.

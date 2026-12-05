@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures.ts";
 import { CRITICAL_FLOW, NEEDS_BROWSER } from "./tags.ts";
 
 test("the home shows the name and links to the posts", { tag: CRITICAL_FLOW }, async ({ page }) => {
@@ -34,14 +34,6 @@ test("the projects link lands the section just below the navbar", { tag: NEEDS_B
       Math.abs((await section.evaluate((element) => element.getBoundingClientRect().top)) - scrollMargin),
     )
     .toBeLessThan(ANCHOR_TOLERANCE_PX);
-});
-
-test("each home section is a named region", { tag: NEEDS_BROWSER }, async ({ page }) => {
-  await page.goto("/");
-
-  await expect(page.getByRole("region", { name: "What I've been writing" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Words I build on" })).toBeVisible();
-  await expect(page.getByRole("region", { name: "Let's talk" })).toBeVisible();
 });
 
 test("the home has no accessibility violations", { tag: NEEDS_BROWSER }, async ({ page }) => {

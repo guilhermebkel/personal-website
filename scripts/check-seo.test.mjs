@@ -30,8 +30,9 @@ const buildPage = ({
   ogUrl = canonical,
   extra = "",
   head = `${FEED_LINK}${OG_IMAGE}`,
+  body = "<h1>Hello</h1>",
 } = {}) =>
-  `<!doctype html><html lang="en"><head><title>${title}</title><meta name="description" content="${description}"/><link rel="canonical" href="${canonical}"/><meta property="og:url" content="${ogUrl}"/>${head}${extra}</head><body><h1>Hello</h1></body></html>`;
+  `<!doctype html><html lang="en"><head><title>${title}</title><meta name="description" content="${description}"/><link rel="canonical" href="${canonical}"/><meta property="og:url" content="${ogUrl}"/>${head}${extra}</head><body>${body}</body></html>`;
 
 const buildPng = (width, height) => {
   const header = Buffer.from(PNG_HEADER_HEX, "hex");
@@ -85,6 +86,16 @@ describe("checkPage()", () => {
     const relative = '<meta property="og:image" content="/blog/hello/opengraph-image"/>';
     const problems = checkPage(POST_ROUTE, buildPage({ extra: POST_LD, head: `${FEED_LINK}${relative}` }));
     expect(problems).toContain("og:image: must be an absolute https URL on the site");
+  });
+
+  it("reports a page with two h1 headings", () => {
+    const problems = checkPage(POST_ROUTE, buildPage({ body: "<h1>Hello</h1><h1>Again</h1>", extra: POST_LD }));
+    expect(problems).toStrictEqual(["h1: must be exactly one"]);
+  });
+
+  it("reports a page with no h1 heading", () => {
+    const problems = checkPage(POST_ROUTE, buildPage({ body: "<p>Hello</p>", extra: POST_LD }));
+    expect(problems).toStrictEqual(["h1: must be exactly one"]);
   });
 
   it("reports a page that does not link the feed", () => {

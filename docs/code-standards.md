@@ -56,7 +56,7 @@ Before writing a component, in this order:
 ## Dependencies
 
 - **pnpm only.** Commit `pnpm-lock.yaml`; never `package-lock.json`. The lockfile changes only with `package.json`.
-- **A new runtime dependency needs a reason** in the PR description: the site ships what it imports.
+- **A new dependency needs a reason** in the PR description, runtime or dev: a runtime one ships with the site, a dev one changes what every check runs (`jsdom` and the Testing Library are dev dependencies of the component tests, ADR 0011).
 - **No ignore for an unused dependency.** `knip.json` lists only packages a tool cannot see being used (a CSS `@import`); a dependency no file uses is removed.
 
 ## Before committing

@@ -12,6 +12,7 @@ const SHARED_ROOT_FILES = new Set([
   "eslint.config.mjs",
   ".oxlintrc.json",
   "vitest.config.mjs",
+  "vitest.setup.mjs",
   "playwright.config.ts",
 ]);
 
