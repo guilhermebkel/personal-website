@@ -8,11 +8,18 @@ const MAX_FIGURE_HEIGHT_PX = 591;
 const DESKTOP_WINDOW_HEIGHT_PX = 900;
 
 test("a post opens from the list", { tag: CRITICAL_FLOW }, async ({ page }) => {
+  // Why: the list shows the newest posts first and only one page of them, so the test opens the first listed post and reads its title, instead of naming a post that a new one can push out of view.
   await page.goto("/blog/");
 
-  await page.getByRole("link", { name: "How to Install Rancher inside AWS EKS" }).click();
+  const firstPost = page
+    .locator('a[href^="/blog/"][href$="/"]')
+    .filter({ has: page.getByRole("heading", { level: 2 }) })
+    .first();
+  const title = await firstPost.getByRole("heading", { level: 2 }).innerText();
 
-  await expect(page.getByRole("heading", { level: 1, name: "How to Install Rancher inside AWS EKS" })).toBeVisible();
+  await firstPost.click();
+
+  await expect(page.getByRole("heading", { level: 1, name: title.trim() })).toBeVisible();
 });
 
 test("the post page has no accessibility violations", { tag: NEEDS_BROWSER }, async ({ page }) => {
