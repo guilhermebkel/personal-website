@@ -7,6 +7,7 @@ const alias = {
   "@components": fileURLToPath(new URL("components", import.meta.url)),
   "@hooks": fileURLToPath(new URL("hooks", import.meta.url)),
   "@styles": fileURLToPath(new URL("styles", import.meta.url)),
+  "@app": fileURLToPath(new URL("app", import.meta.url)),
 };
 
 // Why: the Playwright specs run under `playwright test`, not under vitest.

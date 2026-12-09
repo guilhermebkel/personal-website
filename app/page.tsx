@@ -103,6 +103,7 @@ const Hero = () => (
 );
 
 const HomePage = async () => {
+  // Why: the header link is the desktop way to the blog; on a phone the header has no room for it, so the same link sits under the posts, where the reader ends the list.
   const projects = await ContentFactory.createProjectService().listProjects();
   const posts = (await ContentFactory.createPostService().listPosts()).slice(0, LATEST_POSTS);
   const carouselProjects = projects.map((project) => ({
@@ -145,6 +146,12 @@ const HomePage = async () => {
             </Reveal>
           ))}
         </div>
+        <Button asChild variant="primary" className="mt-7 h-12 w-full md:hidden">
+          <NextLink href="/blog/">
+            See all posts
+            <Icon name="external" />
+          </NextLink>
+        </Button>
       </section>
       <section id="quotes" aria-labelledby="quotes-title" className={`scroll-mt-navbar ${PAGE_X}`}>
         <SectionTitle headingId="quotes-title" eyebrow="03 — Quotes" title="Words I build on" />
