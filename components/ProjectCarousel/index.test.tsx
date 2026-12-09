@@ -31,4 +31,13 @@ describe("ProjectCarousel", () => {
     expect(getByRole("button", { name: "Previous projects" }).hasAttribute("disabled")).toBe(true);
     expect(getByRole("button", { name: "Next projects" }).hasAttribute("disabled")).toBe(false);
   });
+
+  it("enters every project quickly and with no stagger delay", () => {
+    const { container } = render(<ProjectCarousel projects={PROJECTS} />);
+    const items = Array.from(container.querySelectorAll("li"));
+
+    expect(items).toHaveLength(PROJECTS.length);
+    expect(items.map((item) => item.dataset.quick)).toStrictEqual(["true", "true"]);
+    expect(items.map((item) => item.style.animationDelay)).toStrictEqual(["0ms", "0ms"]);
+  });
 });

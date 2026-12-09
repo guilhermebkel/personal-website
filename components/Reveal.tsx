@@ -31,14 +31,14 @@ export const Reveal = ({
   const { ref, isVisible: isSeen } = useInView<HTMLDivElement & HTMLLIElement>(threshold);
   const isVisible = isImmediate || isSeen;
   const style: CSSProperties = { animationDelay: `${delay}ms` };
-  // Why: a card that enters a carousel is read at once, so it takes the hover duration (250 ms) instead of the page's rise (500 ms); it is a class, because the inline style may only set the delay.
+  // Why: a block that enters quick (a card of a carousel, an item of the blog list) is read at once, so once it is visible it takes the hover duration (250 ms) instead of the page's rise (500 ms). Both states are on the element in one variant, so it has more specificity than the rise shorthand, whatever the order of the stylesheet; it is a class, because the inline style may only set the delay.
   return (
     <Tag
       ref={ref}
       data-visible={isVisible}
       data-quick={isQuick}
       style={style}
-      className={`opacity-0 data-[quick=true]:[animation-duration:var(--duration-hover)] data-[visible=true]:animate-rise motion-reduce:animate-none motion-reduce:opacity-100 ${className}`}
+      className={`opacity-0 data-[visible=true]:animate-rise data-[visible=true]:data-[quick=true]:[animation-duration:var(--duration-hover)] motion-reduce:animate-none motion-reduce:opacity-100 ${className}`}
     >
       {children}
     </Tag>
