@@ -1,4 +1,4 @@
-export type ProjectKind = "application" | "mcp" | "skill" | "library" | "game" | "other";
+export type ProjectKind = "application" | "mcp" | "skill" | "library" | "game" | "paper" | "other";
 
 export type Project = {
   name: string;

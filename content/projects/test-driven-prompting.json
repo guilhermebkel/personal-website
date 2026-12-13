@@ -1,0 +1,9 @@
+{
+  "name": "Test-Driven Prompting",
+  "description": "A study on whether unit tests help an LLM write correct code. It gives the model tests picked by mutation testing and asks it to rebuild a method, and the hit rate climbs with each added test, up to 95 points above a no-test baseline. Published at VEM 2026.",
+  "url": "https://sol.sbc.org.br/index.php/vem/article/view/46393",
+  "kind": "paper",
+  "cover": "/projects/test-driven-prompting.png",
+  "order": 9,
+  "updatedAt": "2026-12-12T00:00:00.000Z"
+}

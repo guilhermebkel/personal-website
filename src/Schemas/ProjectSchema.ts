@@ -7,6 +7,7 @@ export const PROJECT_KINDS: [ProjectKind, ...ProjectKind[]] = [
   "skill",
   "library",
   "game",
+  "paper",
   "other",
 ];
 

@@ -50,9 +50,9 @@ A post written by the AI pipeline is a pull request with one new file. Only the 
 
 | Field   | Rule                                                                                                                                                                                                                    |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `kind`  | One of `application`, `mcp`, `skill`, `library`, `game`, `other`. The card shows it as a chip (Application, MCP server, Skill, Library, Game, Other).                                                                   |
+| `kind`  | One of `application`, `mcp`, `skill`, `library`, `game`, `paper`, `other`. The card shows it as a chip (Application, MCP server, Skill, Library, Game, Paper, Other).                                                   |
 | `cover` | Optional path of a file under `public/` (`/projects/<name>.png`, about 1200 px wide, up to 250 KB; the card crops it with `object-cover`). A missing file fails the build. Without it the card draws the generated art. |
 | `order` | Optional positive integer. The Projects section lists lower numbers first; projects without `order` come after the ordered ones, most recently updated first.                                                           |
-| `url`   | The project's own site when it has one, otherwise its GitHub address. Only public repositories.                                                                                                                         |
+| `url`   | The project's own site when it has one, otherwise its GitHub address (only public repositories). A `paper` uses the page of the publisher (or its DOI once it resolves).                                                |
 
 A file that fails the schema fails the build.
