@@ -9,7 +9,7 @@ Something Guilherme built or wrote and the site exposes: a project or a post.
 _Avoid_: portfolio item, case
 
 **Project**:
-A GitHub repository shown in the Projects section. Its data is a JSON file in `content/projects/` (name, description, URL, kind, optional cover and order); the card shows the kind as a chip, changed through a pull request.
+A GitHub repository shown in the Projects section, or a published paper (kind `paper`), whose URL is the publisher page or its DOI. Its data is a JSON file in `content/projects/` (name, description, URL, kind, optional cover and order); the card shows the kind as a chip, changed through a pull request.
 _Avoid_: repo card
 
 **Post**:

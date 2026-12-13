@@ -6,6 +6,7 @@ const KIND_TO_LABEL: Record<ProjectKind, string> = {
   skill: "Skill",
   library: "Library",
   game: "Game",
+  paper: "Paper",
   other: "Other",
 };
 

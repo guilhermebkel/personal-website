@@ -11,6 +11,7 @@ const KIND_LABELS: [ProjectKind, string][] = [
   ["skill", "Skill"],
   ["library", "Library"],
   ["game", "Game"],
+  ["paper", "Paper"],
   ["other", "Other"],
 ];
 
