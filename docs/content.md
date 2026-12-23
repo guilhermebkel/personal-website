@@ -40,7 +40,7 @@ A post written by the AI pipeline is a pull request with one new file. Only the 
 {
   "name": "Zerod",
   "description": "One or two plain sentences.",
-  "url": "https://zerod.guilherr.me",
+  "url": "https://zerod.ultimatenostalgiaonline.com",
   "kind": "game",
   "cover": "/projects/zerod.png",
   "order": 1,
