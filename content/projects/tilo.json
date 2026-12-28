@@ -1,0 +1,9 @@
+{
+  "name": "Tilo",
+  "description": "An online dominoes game for 2 to 8 friends, played in the browser. One friend opens a room and sends the link, and the match starts in seconds, in All Fives or All Threes, with no accounts or installs.",
+  "url": "https://tilo.ultimatenostalgiaonline.com",
+  "kind": "game",
+  "cover": "/projects/tilo.png",
+  "order": 5,
+  "updatedAt": "2026-12-28T00:00:00.000Z"
+}

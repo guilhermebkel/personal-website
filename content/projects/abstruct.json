@@ -1,0 +1,9 @@
+{
+  "name": "Abstruct",
+  "description": "A 3D guessing game for 2 to 8 friends, played in the browser. Each player stacks a sculpture from up to 14 pieces, then everyone votes on the phrase behind it, so a group gets a round in minutes with no accounts or installs.",
+  "url": "https://abstruct.ultimatenostalgiaonline.com",
+  "kind": "game",
+  "cover": "/projects/abstruct.png",
+  "order": 6,
+  "updatedAt": "2026-12-28T00:00:00.000Z"
+}
